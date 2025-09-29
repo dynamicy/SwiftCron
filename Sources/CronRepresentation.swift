@@ -9,8 +9,10 @@
 import Foundation
 
 enum CronField: Int {
-	case minute, hour, day, month, weekday, year
-	private static let fieldCheckers: Array<FieldCheckerInterface> = [MinutesField(), HoursField(), DayOfMonthField(), MonthField(), DayOfWeekField(), YearField()]
+    case minute, hour, day, month, weekday, year
+    private static var fieldCheckers: [FieldCheckerInterface] {
+        [MinutesField(), HoursField(), DayOfMonthField(), MonthField(), DayOfWeekField(), YearField()]
+    }
 
 	func getFieldChecker() -> FieldCheckerInterface {
 		return CronField.fieldCheckers[rawValue]

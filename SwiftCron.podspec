@@ -13,8 +13,9 @@ A cron expression parser written in Swift that can take a cron string and give y
   s.author           = { "Keegan Rush" => "thecodedself@gmail.com" }
   s.source           = { :git => "https://github.com/TheCodedSelf/SwiftCron.git", :tag => "#{s.version}" }
   s.social_media_url = 'https://twitter.com/RushKeegan'
+  s.swift_versions   = ['6.0']
 
-  s.ios.deployment_target = '9.0'
+  s.ios.deployment_target = '13.0'
 
   s.source_files = 'Sources/**/*'
 end

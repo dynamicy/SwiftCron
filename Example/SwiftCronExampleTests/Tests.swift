@@ -33,16 +33,16 @@ class TableOfContentsSpec: QuickSpec {
 				it("will eventually pass") {
 					var time = "passing"
 
-					dispatch_async(dispatch_get_main_queue()) {
-						time = "done"
-					}
+                    DispatchQueue.main.async {
+                            time = "done"
+                    }
 
-					waitUntil { done in
-						NSThread.sleepForTimeInterval(0.5)
-						expect(time) == "done"
+                    waitUntil { done in
+                            Thread.sleep(forTimeInterval: 0.5)
+                            expect(time) == "done"
 
-						done()
-					}
+                            done()
+                    }
 				}
 			}
 		}
